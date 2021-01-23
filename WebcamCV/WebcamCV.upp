@@ -1,0 +1,7 @@
+uses
+	ComputerVision,
+	SpppCtrl;
+
+mainconfig
+	"" = "GUI";
+
