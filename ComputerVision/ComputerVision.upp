@@ -2,20 +2,21 @@ description "\377B0,152,255";
 
 uses
 	Sppp,
-	Geometry;
+	Geometry,
+	Multimedia;
 
 file
 	Copying,
 	ComputerVision.h,
 	Struct.h,
+	ImageProcessing.h,
+	ImageProcessing.cpp,
 	BrightnessBinaryFeature.h,
 	CachePool.h,
 	FAST.h,
 	FAST.cpp,
 	HAAR.h,
 	HAAR.cpp,
-	ImageProcessing.h,
-	ImageProcessing.cpp,
 	LinearAlgebra.h,
 	LinearAlgebra.cpp,
 	Math.h,
@@ -33,5 +34,7 @@ file
 	YAPE.h,
 	YAPE.cpp,
 	YAPE06.h,
-	YAPE06.cpp;
+	YAPE06.cpp,
+	Cascades readonly separator,
+	_ readonly separator;
 

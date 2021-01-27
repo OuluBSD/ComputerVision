@@ -3,7 +3,6 @@
 
 NAMESPACE_SPPP_BEGIN
 
-constexpr double EPSILON = 0.0000001192092896;
 
 // implementation from CCV project
 // currently working only with u8,s32,f32
