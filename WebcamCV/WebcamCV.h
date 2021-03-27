@@ -24,7 +24,7 @@ class WebcamCV : public TopWindow {
 	void TickGrayscale();
 	
 	bool HaveEnoughVideoData();
-	const VideoInputFrame& GetVideoFrame();
+	const VideoInputFrame& GetVideo();
 	VideoOutputFrame& GetOutputFrame();
 	void MainBar(Bar& bar);
 	

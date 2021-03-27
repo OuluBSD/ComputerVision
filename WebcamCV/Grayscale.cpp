@@ -115,7 +115,7 @@ NAMESPACE_SPPP_BEGIN
 
 void WebcamCV::TickGrayscale() {
 	if (HaveEnoughVideoData()) {
-		const VideoInputFrame& in = GetVideoFrame();
+		const VideoInputFrame& in = GetVideo();
 		VideoOutputFrame& out = GetOutputFrame();
 		
 		

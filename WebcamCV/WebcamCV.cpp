@@ -149,7 +149,7 @@ bool WebcamCV::HaveEnoughVideoData() {
 	return true;
 }
 
-const VideoInputFrame& WebcamCV::GetVideoFrame() {
+const VideoInputFrame& WebcamCV::GetVideo() {
 	static VideoInputFrame f;
 	return f;
 }
