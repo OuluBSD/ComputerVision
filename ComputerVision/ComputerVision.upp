@@ -1,20 +1,28 @@
 description "\377B0,152,255";
 
 uses
-	Sppp,
 	Geometry,
-	Multimedia;
+	AMP;
 
 file
+	AGENTS.md,
 	Copying,
 	ComputerVision.h,
+	Backend.h,
+	Backend.cpp,
+	OrbSystem.h,
+	OrbSystem.cpp,
+	Cascade.h,
+	Cascade.cpp,
 	Struct.h,
+	Struct.cpp,
 	ImageProcessing.h,
 	ImageProcessing.cpp,
 	BrightnessBinaryFeature.h,
-	CachePool.h,
+	BrightnessBinaryFeature.cpp,
 	FAST.h,
 	FAST.cpp,
+	FastShaders.cpp,
 	HAAR.h,
 	HAAR.cpp,
 	LinearAlgebra.h,
@@ -22,7 +30,6 @@ file
 	Math.h,
 	Math.cpp,
 	Matrix.h,
-	Matrix.cpp,
 	MotionEstimator.h,
 	MotionEstimator.cpp,
 	OpticalFlowLK.h,
@@ -35,6 +42,14 @@ file
 	YAPE.cpp,
 	YAPE06.h,
 	YAPE06.cpp,
-	Cascades readonly separator,
-	_ readonly separator;
+	VideoStabilizer.h,
+	VideoStabilizer.cpp,
+	GaussMotionFilter.h,
+	GaussMotionFilter.cpp,
+	KeypointMotionEstimator.h,
+	KeypointMotionEsimator.cpp,
+	OnepassStabilizer.h,
+	OnepassStabilizer.cpp,
+	TemplateMatchCtrl.h,
+	TemplateMatchCtrl.cpp;
 

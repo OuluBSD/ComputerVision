@@ -2,11 +2,9 @@
 #define _ComputerVision_Matrix_h_
 
 
-NAMESPACE_SPPP_BEGIN
-
-
-void identity(M, int value = 1) {
-	var src = M.data;
+template <class T>
+void Identity(DMatrix<T>& M, int value = 1) {
+	auto& src = M.data;
 	int rows = M.rows;
 	int cols = M.cols;
 	int cols_1 = (cols + 1);
@@ -22,11 +20,13 @@ void identity(M, int value = 1) {
 	}
 }
 
-void transpose(At, A) {
+template <class T>
+void Transpose(DMatrix<T>& At, const DMatrix<T>& A) {
 	int nrows = A.rows;
 	int ncols = A.cols;
 	int Ai = 0, Ati = 0, pAt = 0;
-	var ad = A.data, atd = At.data;
+	const auto& ad = A.data;
+	auto& atd = At.data;
 	
 	for (int i = 0; i < nrows; Ati += 1, Ai += ncols, i++) {
 		pAt = Ati;
@@ -36,13 +36,16 @@ void transpose(At, A) {
 }
 
 // C = A * B
-void multiply(C, A, B) {
+template <class T>
+void Multiply(DMatrix<T>& C, const DMatrix<T>& A, const DMatrix<T>& B) {
 	int Ap = 0;
 	int Cp = 0;
 	int ncols = A.cols;
 	int nrows = A.rows;
 	int mcols = B.cols;
-	var ad = A.data, bd = B.data, cd = C.data;
+	const auto& ad = A.data;
+	const auto& bd = B.data;
+	auto& cd = C.data;
 	
 	for (int i = 0; i < nrows; Ap += ncols, i++) {
 		for (int p_B = 0, j = 0; j < mcols; Cp++, p_B++, j++) {
@@ -58,10 +61,13 @@ void multiply(C, A, B) {
 }
 
 // C = A * B'
-void multiply_ABt(C, A, B) {
+template <class T>
+void MultiplyABt(DMatrix<T>& C, const DMatrix<T>& A, const DMatrix<T>& B) {
 	int Ap = 0, Cp = 0;
 	int ncols = A.cols, nrows = A.rows, mrows = B.rows;
-	var ad = A.data, bd = B.data, cd = C.data;
+	const auto& ad = A.data;
+	const auto&bd = B.data;
+	auto& cd = C.data;
 	
 	for (int i = 0; i < nrows; Ap += ncols, i++) {
 		for (int pB = 0, j = 0; j < mrows; Cp++, j++) {
@@ -76,11 +82,14 @@ void multiply_ABt(C, A, B) {
 }
 
 // C = A' * B
-void multiply_AtB(C, A, B) {
+template <class T>
+void MultiplyAtB(DMatrix<T>& C, const DMatrix<T>& A, const DMatrix<T>& B) {
 	int Ap = 0;
 	int Cp = 0;
 	int ncols = A.cols, nrows = A.rows, mcols = B.cols;
-	var ad = A.data, bd = B.data, cd = C.data;
+	const auto& ad = A.data;
+	const auto& bd = B.data;
+	auto& cd = C.data;
 	
 	for (int i = 0; i < ncols; Ap++, i++) {
 		for (int p_B = 0, j = 0; j < mcols; Cp++, p_B++, j++) {
@@ -96,10 +105,12 @@ void multiply_AtB(C, A, B) {
 }
 
 // C = A * A'
-void multiply_AAt(C, A) {
+template <class T>
+void MultiplyAAt(DMatrix<T>& C, const DMatrix<T>& A) {
 	int pCdiag = 0, p_A = 0, pA = 0;
 	int ncols = A.cols, nrows = A.rows;
-	var ad = A.data, cd = C.data;
+	const auto& ad = A.data;
+	auto& cd = C.data;
 	double sum = 0.0;
 	
 	for (int i = 0; i < nrows; pCdiag += nrows + 1, p_A = pA, i++) {
@@ -112,18 +123,18 @@ void multiply_AAt(C, A) {
 			for (int k = 0; k < ncols; k++) {
 				sum += ad[pA++] * ad[pB++];
 			}
-			cd[pC] = sum
-					 cd[pCt] = sum;
+			cd[pC] = sum;
+			cd[pCt] = sum;
 		}
 	}
-},
+}
 
 // C = A' * A
-void multiply_AtA(C, A) {
-	//var i = 0, j = 0, k = 0;
-	//var p_A = 0, pA = 0, pB = 0, p_C = 0, pC = 0, p_CC = 0;
+template <class T>
+void MultiplyAtA(DMatrix<T>& C, const DMatrix<T>& A) {
 	int ncols = A.cols, nrows = A.rows;
-	var ad = A.data, cd = C.data;
+	const auto& ad = A.data;
+	auto& cd = C.data;
 	double sum = 0.0;
 	
 	for (int i = 0, p_C = 0; i < ncols; p_C += ncols, i++) {
@@ -133,7 +144,7 @@ void multiply_AtA(C, A) {
 		for (int j = i; j < ncols; pC++, p_CC += ncols, j++) {
 			int pA = p_A;
 			int pB = j;
-			doublesum = 0.0;
+			double sum = 0.0;
 			for (int k = 0; k < nrows; pA += ncols, pB += ncols, k++) {
 				sum += ad[pA] * ad[pB];
 			}
@@ -144,8 +155,9 @@ void multiply_AtA(C, A) {
 }
 
 // various small matrix operations
-void identity_3x3(M, int value = 1) {
-	var dt = M.data;
+template <class T>
+void Identity3x3(DMatrix<T>& M, T value = 1) {
+	auto& dt = M.data;
 	dt[0] = value;
 	dt[4] = value;
 	dt[8] = value;
@@ -157,8 +169,10 @@ void identity_3x3(M, int value = 1) {
 	dt[7] = 0;
 }
 
-void invert_3x3(from, to) {
-	double A = from.data, invA = to.data;
+template <class T>
+void Invert3x3(const DMatrix<T>&from, DMatrix<T>& to) {
+	auto& A = from.data;
+	auto& invA = to.data;
 	double t1 = A[4];
 	double t2 = A[8];
 	double t4 = A[5];
@@ -188,8 +202,12 @@ void invert_3x3(from, to) {
 }
 
 // C = A * B
-void multiply_3x3(C, A, B) {
-	double Cd = C.data, Ad = A.data, Bd = B.data;
+template <class T>
+void Multiply3x3(DMatrix<T>& C, const DMatrix<T>& A, const DMatrix<T>& B) {
+	auto& Cd = C.data;
+	auto& Ad = A.data;
+	auto& Bd = B.data;
+	
 	double m1_0 = Ad[0], m1_1 = Ad[1], m1_2 = Ad[2];
 	double m1_3 = Ad[3], m1_4 = Ad[4], m1_5 = Ad[5];
 	double m1_6 = Ad[6], m1_7 = Ad[7], m1_8 = Ad[8];
@@ -209,8 +227,9 @@ void multiply_3x3(C, A, B) {
 	Cd[8] = m1_6 * m2_2 + m1_7 * m2_5 + m1_8 * m2_8;
 }
 
-double mat3x3_determinant(M) {
-	var md = M.data;
+template <class T>
+double DeterminantMat3x3(const DMatrix<T>& M) {
+	const auto& md = M.data;
 	return  md[0] * md[4] * md[8] -
 			md[0] * md[5] * md[7] -
 			md[3] * md[1] * md[8] +
@@ -219,14 +238,13 @@ double mat3x3_determinant(M) {
 			md[6] * md[2] * md[4];
 }
 
-double determinant_3x3(M11, M12, M13,
-		M21, M22, M23,
-		M31, M32, M33) {
+template <class T>
+double Determinant3x3(	T M11, T M12, T M13,
+						T M21, T M22, T M23,
+						T M31, T M32, T M33) {
 	return  M11 * M22 * M33 - M11 * M23 * M32 -
 			M21 * M12 * M33 + M21 * M13 * M32 +
 			M31 * M12 * M23 - M31 * M13 * M22;
 }
-
-NAMESPACE_SPPP_END
 
 #endif
