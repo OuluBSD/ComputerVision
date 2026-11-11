@@ -1,0 +1,17 @@
+description "Template matching GUI demo\377";
+
+uses
+	CtrlLib,
+	ComputerVision,
+	plugin/jpg;
+
+file
+	AGENTS.md,
+	ASSET_ATTRIBUTION.txt,
+	full.jpg,
+	small.jpg,
+	main.cpp;
+
+mainconfig
+	"" = "GUI";
+

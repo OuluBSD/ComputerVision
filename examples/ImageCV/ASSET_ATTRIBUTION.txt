@@ -1,0 +1,10 @@
+Image attribution for ImageCV example
+
+Source image page:
+https://universe.roboflow.com/damar-iswara/ball-detection-rtogr/images/7Bd6rLV3A8hNTQY8H420
+
+License:
+CC0 1.0 Universal
+
+Author (dataset and image attribution as provided):
+Damar Iswara
