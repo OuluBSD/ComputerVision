@@ -5,6 +5,7 @@
 template <class T>
 void GetGaussianKernel(int size, double sigma, Vector<T>& kernel) {
 	double sum = 0.0;
+	kernel.SetCount(size);
 	static thread_local Vector<double> _kernel;
 	_kernel.SetCount(size);
 	
@@ -54,7 +55,7 @@ void GetGaussianKernel(int size, double sigma, Vector<T>& kernel) {
 		// classic kernel
 		sum = 1.0 / sum;
 		for (int i = 0; i < size; ++i) {
-			kernel[i] = kernel[i] = (T)(_kernel[i] * sum);
+			kernel[i] = (T)(_kernel[i] * sum);
 		}
 	}
 	

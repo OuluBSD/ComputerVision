@@ -1,0 +1,11 @@
+uses
+	Core,
+	Geometry,
+	AMP,
+	ComputerVision;
+
+file
+	main.cpp;
+
+mainconfig
+	"" = "";
